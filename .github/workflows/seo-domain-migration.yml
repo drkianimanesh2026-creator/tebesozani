@@ -18,7 +18,7 @@ jobs:
         run: |
           python3 <<'PY'
           from pathlib import Path
-          import re, subprocess
+          import re
           root = Path(".")
           old_hosts = ("https://marketing4u.ir", "http://marketing4u.ir", "https://www.marketing4u.ir", "http://www.marketing4u.ir")
           new = "https://avayeteb.ir"
@@ -31,35 +31,32 @@ jobs:
               for old in old_hosts:
                   content = content.replace(old, new)
               is_private_tool = rel == "needle/index.html"
-              robots = re.search(r'<meta\\b[^>]*name=["\\']robots["\\'][^>]*content=["\\']([^"\\']*)', content, re.I)
+              robots = re.search(r'<meta\b[^>]*name=["\']robots["\'][^>]*content=["\']([^"\']*)', content, re.I)
               noindex = bool(robots and "noindex" in robots.group(1).lower())
               url_path = "/" if rel == "index.html" else "/" + rel
               if rel.endswith("/index.html"):
                   url_path = "/" + rel[:-10]
               canonical_url = new + url_path
               if is_private_tool:
-                  if not re.search(r'<meta\\b[^>]*name=["\\']robots["\\']', content, re.I):
+                  if not re.search(r'<meta\b[^>]*name=["\']robots["\']', content, re.I):
                       content = re.sub(r'</head>', '<meta name="robots" content="noindex,nofollow"></head>', content, count=1, flags=re.I)
-                  content = re.sub(r'<link\\b[^>]*rel=["\\']canonical["\\'][^>]*>', '', content, flags=re.I)
+                  content = re.sub(r'<link\b[^>]*rel=["\']canonical["\'][^>]*>', '', content, flags=re.I)
               else:
-                  canon_re = re.compile(r'<link\\b[^>]*rel=["\\']canonical["\\'][^>]*>', re.I)
+                  canon_re = re.compile(r'<link\b[^>]*rel=["\']canonical["\'][^>]*>', re.I)
                   tag = f'<link rel="canonical" href="{canonical_url}">'
                   if canon_re.search(content):
                       content = canon_re.sub(tag, content, count=1)
                   elif not noindex:
-                      content = re.sub(r'</head>', tag + '\\n</head>', content, count=1, flags=re.I)
+                      content = re.sub(r'</head>', tag + '\n</head>', content, count=1, flags=re.I)
                   if not noindex:
                       public_urls.append(canonical_url)
               if content != original:
                   path.write_text(content, encoding="utf-8")
-          # One authoritative sitemap, containing only indexable HTML pages.
           urls = sorted(set(public_urls))
-          entries = "\\n".join(
-              f"  <url><loc>{u}</loc><lastmod>2026-12-11</lastmod></url>" for u in urls
-          )
-          sitemap = '<?xml version="1.0" encoding="UTF-8"?>\\n' + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n' + entries + '\\n</urlset>\\n'
+          entries = "\n".join(f"  <url><loc>{u}</loc><lastmod>2026-12-11</lastmod></url>" for u in urls)
+          sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n' + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + entries + '\n</urlset>\n'
           Path("sitemap.xml").write_text(sitemap, encoding="utf-8")
-          Path("robots.txt").write_text("User-agent: *\\nAllow: /\\n\\nSitemap: https://avayeteb.ir/sitemap.xml\\n", encoding="utf-8")
+          Path("robots.txt").write_text("User-agent: *\nAllow: /\n\nSitemap: https://avayeteb.ir/sitemap.xml\n", encoding="utf-8")
           print(f"Normalized {len(html_files)} HTML pages; sitemap contains {len(urls)} indexable URLs.")
           PY
       - name: Remove one-time workflow and commit migration
