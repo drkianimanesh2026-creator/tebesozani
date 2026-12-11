@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://marketing4u.ir/sitemap.xml
+Sitemap: https://avayeteb.ir/sitemap.xml
