@@ -1324,7 +1324,25 @@ const heroSlider=document.getElementById('homeSlider');
 heroSlider.style.backgroundImage='radial-gradient(circle at 18% 28%,rgba(255,255,255,.14),transparent 26%),linear-gradient(125deg,#0b3434 0%,#176d68 48%,#a7c8b4 100%)';
 
 
-// Visitor analytics are intentionally not fetched from a third-party service on page load.
+// شمارنده بازدید یکتای روزانه با Cloudflare Pages Function و D1
+(async function(){
+ const total=document.getElementById('siteVisitCount');
+ const today=document.getElementById('siteVisitToday');
+ if(!total||!today)return;
+ try{
+  const response=await fetch('/api/visit',{method:'POST',headers:{'Accept':'application/json'},cache:'no-store'});
+  if(!response.ok)throw new Error('counter unavailable');
+  const data=await response.json();
+  const format=value=>new Intl.NumberFormat('fa-IR').format(Number(value)||0);
+  total.textContent=format(data.total);
+  today.textContent=format(data.today);
+ }catch(error){
+  total.textContent='—';
+  today.textContent='—';
+  const counter=document.querySelector('.site-visitor-counter');
+  if(counter)counter.title='شمارنده موقتاً در دسترس نیست؛ پس از فعال بودن اتصال D1 دوباره تلاش می‌شود.';
+ }
+})();
 
 document.getElementById('collaborationForm').addEventListener('submit', e => {
  e.preventDefault();
