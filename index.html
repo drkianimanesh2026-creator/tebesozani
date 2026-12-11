@@ -323,7 +323,7 @@ footer{background:#0b2036;color:#e3edf4;padding:36px 0 20px}.footgrid{display:gr
     <a href="#contact">تماس با ما</a>
   </nav>
   <a class="btn nav-register" href="#register">ثبت‌نام دوره‌ها</a>
-</div><a id="teacher-collab-nav" href="#collaboration" class="teacher-collab-nav" style="display:inline-flex;background:#e6b84f;color:#14243a;padding:9px 14px;border-radius:999px;font-weight:900;text-decoration:none">دعوت به همکاری مدرسین</a></header>
+</div><a id="teacher-collab-nav" href="#collaboration" class="teacher-collab-nav" style="display:inline-flex;background:#e6b84f;color:#14243a;padding:9px 14px;border-radius:999px;font-weight:900;text-decoration:none">دعوت به همکاری مدرسین</a><a class="marketer-callout-nav" href="#marketing-partners">همکاری بازاریابان آموزشی</a></header>
 <main>
 <div class="top-banner-wrap"><div class="container"><div class="top-banner-bism">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div><img class="top-banner-image" src="/top-banner.webp" alt="بنر آموزش تخصصی طب سوزنی، دوره‌های حضوری و آنلاین و مهارت‌های طب مکمل" width="480" height="165" fetchpriority="high"></div></div>
 <section class="hero-slider" id="homeSlider" aria-label="معرفی دوره‌های آموزشی">
@@ -880,6 +880,41 @@ footer{background:#0b2036;color:#e3edf4;padding:36px 0 20px}.footgrid{display:gr
   </div>
 </div></section>
 
+
+<style>
+.marketer-callout{margin:42px auto;padding:clamp(22px,4vw,42px);border-radius:24px;background:linear-gradient(130deg,#142c49,#126b68);color:#fff;box-shadow:0 18px 45px #092b3c22;scroll-margin-top:95px}
+.marketer-callout .mk-kicker{font-size:13px;font-weight:900;color:#f5d58a}.marketer-callout h2{font-size:clamp(24px,4vw,36px);line-height:1.55;margin:8px 0;color:#fff}.marketer-callout p{color:#e0edf1;line-height:2;max-width:900px}
+.marketer-callout .mk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:22px}
+.marketer-callout label{display:block;font-weight:800;font-size:14px;margin-bottom:6px;color:#fff}.marketer-callout input,.marketer-callout select,.marketer-callout textarea{width:100%;border:1px solid #ffffff55;border-radius:11px;padding:12px;background:#fff;color:#18283e;font:inherit;min-width:0}.marketer-callout textarea{min-height:105px;resize:vertical}.marketer-callout .mk-full{grid-column:1/-1}
+.marketer-callout .mk-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:17px}.marketer-callout button{border:0;border-radius:12px;background:#f1c96e;color:#17283d;padding:13px 22px;font:inherit;font-weight:900;cursor:pointer}.marketer-callout .mk-hint{font-size:12px;color:#d7e5e9;line-height:1.9;margin-top:12px}
+.marketer-callout-nav{display:inline-flex!important;align-items:center;justify-content:center;background:#126b68;color:#fff!important;padding:9px 14px;border-radius:999px;font-weight:900;text-decoration:none;margin:5px}
+@media(max-width:650px){.marketer-callout .mk-grid{grid-template-columns:1fr}.marketer-callout .mk-full{grid-column:auto}.marketer-callout-nav{font-size:12px;padding:7px 10px}}
+</style>
+<section class="marketer-callout" id="marketing-partners" aria-labelledby="mk-title">
+ <span class="mk-kicker">همکاری سراسری با آوای طب</span>
+ <h2 id="mk-title">دعوت به همکاری بازاریابان و معرفان آموزشی</h2>
+ <p>در سراسر کشور به همکارانی فعال، مسئولیت‌پذیر و علاقه‌مند به حوزه آموزش نیاز داریم. اگر توانایی معرفی دوره‌ها، ارتباط با علاقه‌مندان و جذب فراگیر دارید، می‌توانید به‌صورت حضوری یا مجازی با ما همکاری کنید. این همکاری برای معرفی دوره‌ها و کارگاه‌های آموزشی در رشته‌های مختلف این مجموعه است. پس از ثبت درخواست، سوابق شما بررسی می‌شود و در صورت توافق، شرایط همکاری و قرارداد به‌صورت شفاف تنظیم خواهد شد.</p>
+ <form class="marketer-callout-form">
+  <div class="mk-grid">
+   <div><label>نام و نام خانوادگی *</label><input name="name" required autocomplete="name" placeholder="نام کامل شما"></div>
+   <div><label>شماره تماس *</label><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="09xxxxxxxxx"></div>
+   <div><label>استان و شهر محل فعالیت *</label><input name="location" required placeholder="مثلاً تهران، کرج، شیراز..."></div>
+   <div><label>شیوه همکاری موردنظر *</label><select name="mode" required><option value="">انتخاب کنید</option><option>حضوری</option><option>مجازی و غیرحضوری</option><option>ترکیبی (حضوری و مجازی)</option></select></div>
+   <div><label>حوزه‌ها یا رشته‌های موردنظر برای معرفی</label><input name="fields" placeholder="مثلاً پزشکی، کشاورزی، مدیریت، فناوری و ..."></div>
+   <div><label>سابقه بازاریابی، فروش یا جذب فراگیر</label><input name="experience" placeholder="مدت و نوع تجربه خود را بنویسید"></div>
+   <div class="mk-full"><label>معرفی توانمندی‌ها و پیشنهاد شما برای جذب فراگیر *</label><textarea name="details" required placeholder="روش‌های ارتباط با مخاطبان، شبکه ارتباطی، سوابق و برنامه پیشنهادی خود را توضیح دهید."></textarea></div>
+  </div>
+  <div class="mk-actions"><button type="submit">ثبت درخواست همکاری در واتساپ</button></div>
+  <p class="mk-hint">پس از بازشدن واتساپ، پیام آماده را ارسال کنید و رزومه، سوابق، مدارک و نمونه فعالیت خود را به‌صورت فایل در همان گفت‌وگو پیوست کنید. ثبت درخواست به‌معنای شروع قطعی همکاری نیست؛ پس از بررسی و توافق، قرارداد تنظیم می‌شود.</p>
+ </form>
+</section>
+<script>
+document.querySelectorAll('.marketer-callout-form').forEach(form=>form.addEventListener('submit',event=>{
+ event.preventDefault();const d=new FormData(form);
+ const message='درخواست همکاری به‌عنوان بازاریاب و معرف آموزشی با آوای طب\nنام و نام خانوادگی: '+d.get('name')+'\nشماره تماس: '+d.get('phone')+'\nاستان و شهر: '+d.get('location')+'\nشیوه همکاری: '+d.get('mode')+'\nحوزه‌های آموزشی: '+(d.get('fields')||'آمادگی برای معرفی رشته‌های مختلف')+'\nسابقه: '+(d.get('experience')||'اعلام نشده')+'\nتوانمندی‌ها و پیشنهاد همکاری: '+d.get('details')+'\nرزومه و سوابق را در همین گفت‌وگو پیوست می‌کنم.';
+ window.open('https://wa.me/989365742757?text='+encodeURIComponent(message),'_blank','noopener');
+}));
+</script>
 </main>
 <footer><div class="container"><div class="footgrid"><div><h3>آوای طب</h3><p>آوای طب؛ بستری برای آموزش تخصصی، توسعه مهارت و دسترسی به دانش معتبر در حوزه طب ایرانی، طب سوزنی و چینی و سلامت مکمل. با دوره‌های آموزشی، دانشنامه تخصصی و مسیرهای یادگیری کاربردی همراه شوید.</p></div><div><h3>دسترسی سریع</h3><p><a href="#courses">دوره‌های آموزشی</a></p><p><a href="#services">خدمات و درخواست‌ها</a></p><p><a href="#register">ثبت‌نام</a></p></div><div><h3>تماس با مرکز</h3><p>۰۹۳۰۹۰۴۲۷۸۲</p><p>۰۹۳۷۲۸۱۴۱۴۱</p><p>۰۹۰۱۷۶۵۶۳۳۵</p><p>۰۹۳۶۵۷۴۲۷۵۷</p></div></div><div class="site-visitor-counter" aria-live="polite" title="هر مرورگر حداکثر یک‌بار در روز شمرده می‌شود؛ آمار تقریبی است."><span>👁️ بازدیدهای ثبت‌شده</span><span>کل: <strong id="siteVisitCount">در حال دریافت</strong></span><span>امروز: <strong id="siteVisitToday">در حال دریافت</strong></span></div>
   <div class="copyright">© کلیه حقوق این وب‌سایت برای آوای طب محفوظ است.</div></div></footer>
