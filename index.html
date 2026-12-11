@@ -958,8 +958,21 @@ document.querySelectorAll('.marketer-callout-form').forEach(form=>form.addEventL
   });
   summary.addEventListener('click',event=>{
    if(desktop()){
+    // Desktop menus must work on click and keyboard as well as hover.
     event.preventDefault();
     event.stopPropagation();
+    const shouldOpen=!dropdown.open;
+    dropdowns.forEach(other=>{
+     if(other!==dropdown){
+      other.open=false;
+      other.removeAttribute('open');
+      other.classList.remove('is-hovered');
+     }
+    });
+    dropdown.open=shouldOpen;
+    if(shouldOpen) dropdown.setAttribute('open','');
+    else dropdown.removeAttribute('open');
+    dropdown.classList.toggle('is-hovered',shouldOpen);
     return;
    }
    // On mobile, allow the native details toggle but keep only one submenu open.
