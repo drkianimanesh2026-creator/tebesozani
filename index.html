@@ -939,7 +939,7 @@ document.querySelectorAll('.marketer-callout-form').forEach(form=>form.addEventL
 }));
 </script>
 </main>
-<footer><div class="container"><div class="footgrid"><div><h3>آوای طب</h3><p>آوای طب؛ بستری برای آموزش تخصصی، توسعه مهارت و دسترسی به دانش معتبر در حوزه طب ایرانی، طب سوزنی و چینی و سلامت مکمل. با دوره‌های آموزشی، دانشنامه تخصصی و مسیرهای یادگیری کاربردی همراه شوید.</p></div><div><h3>دسترسی سریع</h3><p><a href="#courses">دوره‌های آموزشی</a></p><p><a href="#services">خدمات و درخواست‌ها</a></p><p><a href="#register">ثبت‌نام</a></p></div><div><h3>تماس با مرکز</h3><p><a href="tel:09365742757">۰۹۳۶۵۷۴۲۷۵۷</a></p></div></div><div class="site-visitor-counter" aria-live="polite" title="هر مرورگر حداکثر یک‌بار در روز شمرده می‌شود؛ آمار تقریبی است."><span>👁️ بازدیدهای ثبت‌شده</span><span>کل: <strong id="siteVisitCount">در حال دریافت</strong></span><span>امروز: <strong id="siteVisitToday">در حال دریافت</strong></span></div>
+<footer><div class="container"><div class="footgrid"><div><h3>آوای طب</h3><p>آوای طب؛ بستری برای آموزش تخصصی، توسعه مهارت و دسترسی به دانش معتبر در حوزه طب ایرانی، طب سوزنی و چینی و سلامت مکمل. با دوره‌های آموزشی، دانشنامه تخصصی و مسیرهای یادگیری کاربردی همراه شوید.</p></div><div><h3>دسترسی سریع</h3><p><a href="#courses">دوره‌های آموزشی</a></p><p><a href="#services">خدمات و درخواست‌ها</a></p><p><a href="#register">ثبت‌نام</a></p></div><div><h3>تماس با مرکز</h3><p><a href="tel:09365742757">۰۹۳۶۵۷۴۲۷۵۷</a></p></div></div>
   <div class="copyright">© کلیه حقوق این وب‌سایت برای آوای طب محفوظ است.</div></div></footer>
 <a class="whatsapp" href="https://wa.me/989365742757" target="_blank" rel="noopener">واتساپ مرکز</a>
 <script>
@@ -1363,25 +1363,7 @@ const heroSlider=document.getElementById('homeSlider');
 heroSlider.style.backgroundImage='radial-gradient(circle at 18% 28%,rgba(255,255,255,.14),transparent 26%),linear-gradient(125deg,#0b3434 0%,#176d68 48%,#a7c8b4 100%)';
 
 
-// شمارنده بازدید یکتای روزانه با Cloudflare Pages Function و D1
-(async function(){
- const total=document.getElementById('siteVisitCount');
- const today=document.getElementById('siteVisitToday');
- if(!total||!today)return;
- try{
-  const response=await fetch('/api/visit',{method:'POST',headers:{'Accept':'application/json'},cache:'no-store'});
-  if(!response.ok)throw new Error('counter unavailable');
-  const data=await response.json();
-  const format=value=>new Intl.NumberFormat('fa-IR').format(Number(value)||0);
-  total.textContent=format(data.total);
-  today.textContent=format(data.today);
- }catch(error){
-  total.textContent='—';
-  today.textContent='—';
-  const counter=document.querySelector('.site-visitor-counter');
-  if(counter)counter.title='شمارنده موقتاً در دسترس نیست؛ پس از فعال بودن اتصال D1 دوباره تلاش می‌شود.';
- }
-})();
+
 
 document.getElementById('collaborationForm').addEventListener('submit', e => {
  e.preventDefault();
